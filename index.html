@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 For Penguu 💖</title>
+
+<style>
+
+body{
+margin:0;
+padding:0;
+font-family:"Segoe UI",Arial,sans-serif;
+height:100vh;
+background:linear-gradient(135deg,#ffe6e6,#ffb3c6);
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+overflow:hidden;
+}
+
+.container{
+max-width:600px;
+width:90%;
+max-height:80vh;
+padding:25px;
+background:rgba(255,255,255,0.95);
+border-radius:15px;
+box-shadow:0px 8px 25px rgba(0,0,0,0.2);
+position:relative;
+z-index:2;
+overflow-y:auto;
+scroll-behavior:smooth;
+}
+
+.container::-webkit-scrollbar{
+width:8px;
+}
+
+.container::-webkit-scrollbar-thumb{
+background-color:rgba(214,51,108,0.7);
+border-radius:4px;
+}
+
+h1{
+color:#d6336c;
+font-size:2.4rem;
+margin-bottom:10px;
+}
+
+p{
+font-size:1.2rem;
+}
+
+.btn{
+margin:10px;
+padding:12px 25px;
+font-size:1rem;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+.yes{
+background:#d6336c;
+color:white;
+}
+
+.no{
+background:#555;
+color:white;
+}
+
+.big-heart{
+position:fixed;
+font-size:130px;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+animation:beat 1s infinite;
+display:none;
+z-index:1;
+}
+
+@keyframes beat{
+0%,100%{transform:translate(-50%,-50%) scale(1);}
+50%{transform:translate(-50%,-50%) scale(1.2);}
+}
+
+.broken-heart{
+position:fixed;
+font-size:150px;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scale(0);
+display:none;
+z-index:5;
+}
+
+@keyframes popBroken{
+0%{transform:translate(-50%,-50%) scale(0);}
+60%{transform:translate(-50%,-50%) scale(1.3);}
+100%{transform:translate(-50%,-50%) scale(1);}
+}
+
+@keyframes shakeHeart{
+0%,100%{transform:translate(-50%,-50%) rotate(0deg);}
+25%{transform:translate(-50%,-50%) rotate(-5deg);}
+50%{transform:translate(-50%,-50%) rotate(5deg);}
+75%{transform:translate(-50%,-50%) rotate(-5deg);}
+}
+
+#loveLetter{
+margin-top:20px;
+display:none;
+font-size:1.05rem;
+}
+
+#noMessage{
+font-size:1.3rem;
+color:#d6336c;
+margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<h1>Penguu 😌💖</h1>
+<p>Penguu… will you be mine? 💖</p>
+
+<button class="btn yes" onclick="sayYes()">Yes 💕</button>
+<button class="btn no" onclick="sayNo()">No 😢</button>
+
+<p id="response"></p>
+<p id="noMessage"></p>
+
+<div id="loveLetter">
+
+<h2>💌 A Letter For You, Penguu 💌</h2>
+
+<p>
+
+Dear Penguu 😌💖
+
+<br><br>
+
+If you're reading this… it means you pressed YES.  
+And honestly, my heart is probably smiling right now.
+
+<br><br>
+
+Somewhere between our talks, your cute smile,
+and the way you make everything feel lighter…
+you slowly became someone really special to me.
+
+<br><br>
+
+You have this adorable energy about you.
+Your reactions, your laugh, the way you talk…
+everything about you just feels warm and real.
+
+<br><br>
+
+And yes… you are really cute.  
+Like dangerously cute.
+
+<br><br>
+
+You make ordinary moments feel special.
+Just seeing your messages or hearing from you
+can instantly make my whole day better.
+
+<br><br>
+
+I might joke around a lot,
+and I might tease you sometimes…
+
+but the truth is,
+you genuinely matter to me.
+
+<br><br>
+
+I like your smile.  
+I like your personality.  
+I like the way you are simply *you*.
+
+<br><br>
+
+So today I just wanted to say something honestly.
+
+<br><br>
+
+I want to be there for your happy moments,
+your random stories,
+your laughs and even your quiet days.
+
+<br><br>
+
+And if you allow me…
+
+<br><br>
+
+I would really love to call you **mine**.
+
+<br><br>
+
+Yours (hopefully 😌💘)
+
+</p>
+
+</div>
+
+</div>
+
+<div class="big-heart" id="bigHeart">❤️</div>
+<div class="broken-heart" id="brokenHeart">💔</div>
+
+<script>
+
+function sayYes(){
+
+document.getElementById("response").innerText="Penguu!!! 😌💖";
+document.getElementById("loveLetter").style.display="block";
+document.getElementById("bigHeart").style.display="block";
+document.getElementById("brokenHeart").style.display="none";
+document.getElementById("noMessage").innerText="";
+
+createHearts();
+
+}
+
+function sayNo(){
+
+const broken=document.getElementById("brokenHeart");
+broken.style.display="block";
+broken.style.animation="none";
+broken.offsetHeight;
+broken.style.animation="popBroken 0.6s ease-out, shakeHeart 0.8s ease-in-out";
+
+document.getElementById("loveLetter").style.display="none";
+document.getElementById("bigHeart").style.display="none";
+document.getElementById("response").innerText="";
+
+document.getElementById("noMessage").innerText=
+"Sorry this feature is not available 😅 please choose YES Penguu";
+
+}
+
+function createHearts(){
+
+const letter=document.getElementById("loveLetter");
+
+for(let i=0;i<25;i++){
+
+let heart=document.createElement("div");
+heart.innerHTML="❤️";
+
+const rect=letter.getBoundingClientRect();
+
+heart.style.position="fixed";
+heart.style.left=rect.left+rect.width/2+"px";
+heart.style.top=rect.top+rect.height/2+"px";
+heart.style.fontSize=(Math.random()*20+20)+"px";
+heart.style.zIndex="999";
+heart.style.pointerEvents="none";
+heart.style.transition="all 2.5s ease-out";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.style.left=Math.random()*100+"vw";
+heart.style.top=Math.random()*100+"vh";
+heart.style.opacity="0";
+heart.style.transform="scale(1.8)";
+},100);
+
+setTimeout(()=>{
+heart.remove();
+},2600);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
